@@ -1,63 +1,62 @@
 # 启物博言文物3D点云数据集
 
-41个中国古代文物的高质量3D点云数据集，适用于点云质量评测、3D重建、计算机图形学研究。
+![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-blue.svg)
+![Dataset: 41 Relics](https://img.shields.io/badge/Dataset-41%20Relics-brightgreen)
+![Formats: PLY|LAS|XYZ](https://img.shields.io/badge/Formats-PLY%7CLAS%7CXYZ-orange)
 
-## 数据集内容
+**41件**中国古代文物高质量3D点云数据集，适用于点云质量评测、3D重建、计算机图形学研究。
 
-本数据集包含41件文物3D模型的点云数据，每件文物提供以下格式：
+## 仓库结构
 
-| 格式 | 文件后缀 | 说明 |
-|------|----------|------|
-| PLY (含法向量) | `*_normals.ply` | 50,000点，含x/y/z/nx/ny/nz，适用LPIPS等法向量敏感评测 |
-| PLY 高质量 | `*_HQ.ply` | 50,000点 |
-| PLY 中质量 | `*_MQ.ply` | 10,000点 |
-| PLY 低质量 | `*_LQ.ply` | 1,000点 |
-| LAS | `*.las` | 测绘行业标准格式，可用CloudCompare打开 |
-| XYZ | `*.xyz` | 纯文本，每行x y z |
+```
+qi_wu_bo_yan_pointcloud_dataset/
+├── data/               # 点云数据文件
+│   ├── 金戈尊_HQ.ply
+│   ├── 金戈尊_MQ.ply
+│   └── ...
+├── README.md           # 中文说明
+├── README_en.md       # English documentation
+├── LICENSE            # CC BY-SA 4.0
+└── metadata_full.csv  # 元数据
+```
 
-## 文物列表
+## 数据集概览
 
-- 错金银四龙四凤铜方案座
-- 白釉瓷灯
-- 白地提诗文四系瓶（无打光）
-- 中山王厝铜方壶
-- 中山王厝铁足铜鼎
-- 中山王瓷铜圆壶
-- 圆形猎账中心铜柱帽
-- 鹰柱铜盆
-- 鹰首形盖提梁壶
-- 银首人俑铜灯
-- 雁足铜灯
-- 雁鱼铜灯
-- 象纹铙
-- 五足铜灯
-- 铁火盆
-- 天亡簋
-- 隋白釉三系盘口壶
-- 素胎狮驮莲台灯
-- 素胎莲花灯
-- 兽面纹青铜甗（三边形面）
-- 狩猎宴乐图铜盖豆
-- 石英晶簇
-- 十五连盏铜灯
-- 三趾马骨骼
-- 三彩狮子灯
-- 三彩人物执荷灯
-- 乳丁蟠虺纹铜鼎
-- 青釉凤鸟联珠纹扁壶（北朝）
-- 青瓷龙炳熊灯
-- 嵌绿松石金质虎形牌饰（战国）
-- 嵌勾连云纹铜方壶
-- 蟠虺纹铜瓿
-- 蟠虺纹兽首流嵌松石铜匜
-- 鎏金铜莲花烛台
-- 金戈尊
-- 夹砂褐陶绳纹鬲
-- 黄釉粉彩云龙纹瓷豆
-- 海晏河清碧玉烛台
-- 大铁釜
-- 错银镶金铜牺尊
-- 错银鎏金云纹鼎
+| 属性 | 值 |
+|------|-----|
+| 文物数量 | 41件 |
+| 数据规模 | ~98 MB |
+| 格式类型 | PLY、LAS、XYZ |
+| 质量梯度 | LQ (1K点) / MQ (10K点) / HQ (50K点) |
+| 发布日期 | 2026年4月 |
+
+## 数据格式
+
+每件文物提供以下点云格式：
+
+| 格式 | 后缀 | 点数 | 说明 |
+|------|------|------|------|
+| PLY (含法向量) | `*_normals.ply` | 50,000 | x/y/z/nx/ny/nz，支持LPIPS法向量敏感评测 |
+| PLY 高质量 | `*_HQ.ply` | 50,000 | 完整密度版本 |
+| PLY 中质量 | `*_MQ.ply` | 10,000 | 中等密度版本 |
+| PLY 低质量 | `*_LQ.ply` | 1,000 | 低密度版本 |
+| LAS | `*.las` | 可变 | 测绘行业标准格式，CloudCompare兼容 |
+| XYZ | `*.xyz` | 可变 | 纯文本，每行 x y z |
+
+### 质量梯度设计
+
+```
+LQ (低质量)  1,000点  →  MQ (中质量)  10,000点  →  HQ (高质量)  50,000点
+```
+
+## 文物分类
+
+| 类别 | 数量 | 代表文物 |
+|------|------|----------|
+| 青铜器 | 24件 | 金戈尊、十五连盏铜灯、中山王厝铁足铜鼎 |
+| 瓷器 | 8件 | 白釉瓷灯、隋白釉三系盘口壶 |
+| 玉器 | 2件 | 海晏河清碧玉烛台、嵌绿松石金质虎形牌饰 |
+| 陶器 | 7件 | 三彩狮子灯、三趾马骨骼 |
 
 ## 使用方法
 
@@ -65,7 +64,7 @@
 import numpy as np
 
 # 读取含法向量的PLY（需手动解析二进制）
-with open('银首人俑铜灯_normals.ply', 'rb') as f:
+with open('data/银首人俑铜灯_normals.ply', 'rb') as f:
     while b'end_header' not in f.readline():
         pass
     data = np.frombuffer(f.read(), dtype='f4').reshape(-1, 6)
@@ -73,23 +72,34 @@ with open('银首人俑铜灯_normals.ply', 'rb') as f:
     normals = data[:, 3:]    # 法向量
 
 # 读取XYZ文本格式
-points = np.loadtxt('银首人俑铜灯.xyz', delimiter=' ')
+points = np.loadtxt('data/银首人俑铜灯.xyz', delimiter=' ')
 
-# 读取LAS格式（需要laspy库）
+# 读取LAS格式（需要laspy）
 import laspy
-las = laspy.read('银首人俑铜灯.las')
+las = laspy.read('data/银首人俑铜灯.las')
 points = np.vstack([las.x, las.y, las.z]).T
 ```
 
-## 原始模型来源
-
-原始3D模型来自 `E:\博言\数据集\模型\`
-
 ## 相关项目
 
-- [启物博言智能文物解读与3D重建平台](https://github.com/sl820/qi_wu_bo_yan) - 文物3D重建系统
-- 启物博言文物点云质量评测报告 - WPC/DTU/LPIPS等评测结果
+- [启物博言智能文物解读与3D重建平台](https://github.com/sl820/qi_wu_bo_yan)
+- 启物博言文物点云质量评测报告 — WPC/DTU/LPIPS等评测结果
 
-## 许可
+## 引用本数据集
 
-本数据集仅供研究使用。
+```bibtex
+@dataset{qi_wu_bo_yan_pointcloud,
+  title = {启物博言文物3D点云数据集},
+  author = {sl820},
+  year = {2026},
+  url = {https://github.com/sl820/qi_wu_bo_yan_pointcloud_dataset}
+}
+```
+
+## 许可协议
+
+本数据集采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+
+---
+
+[English Version](README_en.md) | [GitHub](https://github.com/sl820/qi_wu_bo_yan_pointcloud_dataset)
