@@ -6,18 +6,40 @@
 
 **41件**中国古代文物高质量3D点云数据集，适用于点云质量评测、3D重建、计算机图形学研究。
 
+## 数据集预览
+
+### 样例点云可视化
+
+![金戈尊预览](images/Golden_Ge_Zun_preview.png)
+
+*金戈尊 - 50,000点含法向量可视化*
+
+### 质量梯度对比
+
+![质量对比](images/Golden_Ge_Zun_quality_comparison.png)
+
+*同一文物不同质量等级的点云对比：LQ (1,000点) → MQ (10,000点) → HQ (50,000点)*
+
+### 数据集图册
+
+![数据集图册](images/dataset_gallery.png)
+
 ## 仓库结构
 
 ```
 qi_wu_bo_yan_pointcloud_dataset/
+├── images/             # 点云可视化图片
+│   ├── Golden_Ge_Zun_preview.png
+│   ├── Golden_Ge_Zun_quality_comparison.png
+│   ├── dataset_gallery.png
+│   └── ...
 ├── data/               # 点云数据文件
 │   ├── 金戈尊_HQ.ply
-│   ├── 金戈尊_MQ.ply
 │   └── ...
-├── README.md           # 中文说明
-├── README_en.md       # English documentation
-├── LICENSE            # CC BY-SA 4.0
-└── metadata_full.csv  # 元数据
+├── README.md
+├── README_en.md
+├── LICENSE
+└── metadata_full.csv
 ```
 
 ## 数据集概览
@@ -42,12 +64,6 @@ qi_wu_bo_yan_pointcloud_dataset/
 | PLY 低质量 | `*_LQ.ply` | 1,000 | 低密度版本 |
 | LAS | `*.las` | 可变 | 测绘行业标准格式，CloudCompare兼容 |
 | XYZ | `*.xyz` | 可变 | 纯文本，每行 x y z |
-
-### 质量梯度设计
-
-```
-LQ (低质量)  1,000点  →  MQ (中质量)  10,000点  →  HQ (高质量)  50,000点
-```
 
 ## 文物分类
 

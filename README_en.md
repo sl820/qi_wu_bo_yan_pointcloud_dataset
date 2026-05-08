@@ -4,18 +4,40 @@
 
 A high-quality 3D point cloud dataset containing **41 Chinese ancient cultural relics**, suitable for point cloud quality assessment, 3D reconstruction, and computer graphics research.
 
+## Dataset Preview
+
+### Sample Point Cloud Visualization
+
+![Golden Ge Zun Preview](images/Golden_Ge_Zun_preview.png)
+
+*Golden Ge Zun (金戈尊) - 50,000 points with normals*
+
+### Quality Level Comparison
+
+![Quality Comparison](images/Golden_Ge_Zun_quality_comparison.png)
+
+*Same artifact at different quality levels: LQ (1,000 pts) → MQ (10,000 pts) → HQ (50,000 pts)*
+
+### Dataset Gallery
+
+![Dataset Gallery](images/dataset_gallery.png)
+
 ## Repository Structure
 
 ```
 qi_wu_bo_yan_pointcloud_dataset/
+├── images/             # Point cloud visualizations
+│   ├── Golden_Ge_Zun_preview.png
+│   ├── Golden_Ge_Zun_quality_comparison.png
+│   ├── dataset_gallery.png
+│   └── ...
 ├── data/               # Point cloud data files
 │   ├── 金戈尊_HQ.ply
-│   ├── 金戈尊_MQ.ply
 │   └── ...
-├── README.md           # Chinese documentation
-├── README_en.md       # English documentation
-├── LICENSE            # CC BY-SA 4.0
-└── metadata_full.csv  # Metadata
+├── README.md
+├── README_en.md
+├── LICENSE
+└── metadata_full.csv
 ```
 
 ## Dataset Overview
@@ -37,6 +59,15 @@ qi_wu_bo_yan_pointcloud_dataset/
 | PLY LQ | `*_LQ.ply` | 1,000 | Low density |
 | LAS | `*.las` | Variable | CloudCompare compatible |
 | XYZ | `*.xyz` | Variable | Plain text |
+
+## Relic Categories
+
+| Category | Count | Examples |
+|----------|-------|----------|
+| Bronzes | 24 | Golden Ge Zun, Fifteen-Lamp Bronze Cauldron |
+| Porcelains | 8 | White-Glazed Lamp, Sui Dynasty Ewer |
+| Jades | 2 | Jade Candleholder, Gold Tiger Ornament |
+| Pottery | 7 | Painted Lion Lamp, Fossil Horse |
 
 ## Citation
 
